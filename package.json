@@ -1,0 +1,13 @@
+{
+  "name": "sakura-bridge",
+  "version": "1.0.0",
+  "description": "Aesthetic local desktop UI & browser extension bridge for sakura.fm",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/bridge.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

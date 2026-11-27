@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sakura Bridge</title>
+  <style>
+    body {
+      margin: 0;
+      width: 280px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(145deg, #120c1c, #1c1229);
+      color: #fdf2f8;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(255, 143, 184, 0.16);
+      border: 1px solid rgba(255, 168, 206, 0.3);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .sub {
+      font-size: 11px;
+      color: #ff8fb8;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 182, 213, 0.16);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f5b971;
+    }
+    .dot.on {
+      background: #6ee7b7;
+      box-shadow: 0 0 8px #6ee7b7;
+    }
+    .meta {
+      margin-top: 6px;
+      color: #b7a3ba;
+      font-size: 11px;
+    }
+    .btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7aa8, #d45d9b);
+      color: #fff;
+    }
+    .btn-ghost {
+      background: rgba(255, 143, 184, 0.14);
+      border: 1px solid rgba(255, 168, 206, 0.25);
+      color: #fdf2f8;
+    }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div class="logo">🌸</div>
+    <div>
+      <h1>Sakura Bridge</h1>
+      <div class="sub">Local Persona Studio</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <span class="dot" id="dot"></span>
+      <strong id="status">Checking bridge…</strong>
+    </div>
+    <div class="meta" id="tabs-info">Looking for sakura.fm tabs…</div>
+  </div>
+
+  <button class="btn btn-primary" id="open-app">Open Sakura Bridge App</button>
+  <button class="btn btn-ghost" id="sync-now">↻ Sync Chats Now</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakura Bridge — Persona Studio</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <canvas id="petals-canvas"></canvas>
+  </div>
+
+  <div class="app-shell">
+    <!-- Left Glass Sidebar -->
+    <aside class="sidebar glass-panel">
+      <div class="brand">
+        <div class="brand-mark">
+          <img src="/favicon.svg" alt="" width="34" height="34" />
+        </div>
+        <div class="brand-text">
+          <h1>Sakura Bridge</h1>
+          <span class="brand-sub">Persona Studio</span>
+        </div>
+      </div>
+
+      <!-- Bridge Status Card -->
+      <div class="status-card" id="bridge-status-card">
+        <div class="status-row">
+          <span class="status-dot" id="bridge-dot"></span>
+          <span class="status-label" id="bridge-status-text">Waiting for extension…</span>
+        </div>
+        <p class="status-hint" id="bridge-status-hint">Open sakura.fm with the extension loaded</p>
+      </div>
+
+      <!-- Personas List -->
+      <div class="sidebar-section">
+        <div class="section-header">
+          <span>Active Personas</span>
+          <span class="pill-count" id="persona-count">0</span>
+        </div>
+        <div class="persona-list" id="persona-list">
+          <div class="empty-personas">
+            No live sakura.fm tabs detected yet.
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <div class="sidebar-footer">
+        <div class="theme-picker" role="group" aria-label="Theme">
+          <button class="theme-btn active" data-theme-set="midnight" title="Midnight Blossom">
+            <span class="swatch swatch-midnight"></span>Midnight
+          </button>
+          <button class="theme-btn" data-theme-set="hanami" title="Soft Hanami">
+            <span class="swatch swatch-hanami"></span>Hanami
+          </button>
+          <button class="theme-btn" data-theme-set="dusk" title="Velvet Dusk">
+            <span class="swatch swatch-dusk"></span>Dusk
+          </button>
+        </div>
+
+        <div class="sidebar-actions">
+          <button class="ghost-btn" id="toggle-petals-btn" title="Toggle falling sakura petals">
+            <span class="icon">🌸</span> Petals: On
+          </button>
+          <button class="ghost-btn" id="toggle-demo-btn" title="Try a simulated persona chat">
+            <span class="icon">✨</span> Preview
+          </button>
+        </div>
+
+        <button class="setup-trigger-btn" id="open-setup-btn">
+          <span>⚙ Setup &amp; Calibrator</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Stage -->
+    <main class="chat-stage glass-panel">
+      <!-- Chat Header -->
+      <header class="chat-header" id="chat-header">
+        <div class="persona-meta">
+          <div class="avatar-ring" id="header-avatar">
+            <span class="avatar-fallback">🌸</span>
+          </div>
+          <div class="persona-titles">
+            <h2 id="header-name">Welcome to Sakura Bridge</h2>
+            <div class="persona-subrow">
+              <span class="live-badge" id="header-badge">Standby</span>
+              <span class="persona-url" id="header-url">Connect a sakura.fm chat tab to begin</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="segmented-control" role="group" aria-label="Message filter">
+            <button class="seg-btn active" data-filter="all">All</button>
+            <button class="seg-btn" data-filter="persona">Persona Only</button>
+          </div>
+          <button class="icon-btn" id="sync-btn" title="Force sync messages from sakura.fm">
+            ↻
+          </button>
+          <button class="icon-btn" id="export-btn" title="Export chat as Markdown">
+            ↓
+          </button>
+          <button class="icon-btn" id="calibrate-btn" title="Calibrate sakura.fm page selectors">
+            ⌖
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages Viewport -->
+      <section class="messages-viewport" id="messages-viewport">
+        <!-- Welcome State -->
+        <div class="welcome-state" id="welcome-state">
+          <div class="welcome-blossom">🌸</div>
+          <h3>Your Sakura.fm Persona, Reimagined</h3>
+          <p>
+            Read incoming persona replies in a calm, distraction-free sanctuary and send
+            your responses straight back into your active <strong>sakura.fm</strong> tab.
+          </p>
+          <div class="welcome-actions">
+            <button class="primary-btn" id="welcome-setup-btn">Connect Browser Extension</button>
+            <button class="secondary-btn" id="welcome-demo-btn">Try Interactive Preview</button>
+          </div>
+          <div class="welcome-steps">
+            <div class="mini-step">
+              <span class="step-num">1</span>
+              <span>Load the extension in Firefox or Chrome</span>
+            </div>
+            <div class="mini-step">
+              <span class="step-num">2</span>
+              <span>Open any persona chat on <code>sakura.fm</code></span>
+            </div>
+            <div class="mini-step">
+              <span class="step-num">3</span>
+              <span>Messages stream live right here</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages List -->
+        <div class="messages-list hidden" id="messages-list"></div>
+
+        <!-- Streaming Indicator -->
+        <div class="typing-row hidden" id="typing-indicator">
+          <div class="typing-bubble">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="typing-label" id="typing-label">Persona is writing…</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating Composer -->
+      <footer class="composer-wrap">
+        <div class="composer-box" id="composer-box">
+          <button class="composer-tool" id="wrap-action-btn" title="Insert *action* asterisks">
+            *act*
+          </button>
+          <textarea
+            id="message-input"
+            rows="1"
+            placeholder="Write your reply to paste into sakura.fm… (Enter to send, Shift+Enter for new line)"
+            disabled
+          ></textarea>
+          <button class="send-btn" id="send-btn" disabled title="Send to sakura.fm">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13"></path>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="composer-meta">
+          <span id="delivery-status">Connect a persona or enable Preview Mode to chat</span>
+          <span id="char-count">0 chars</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Setup & Selector Calibrator Modal -->
+  <div class="modal-backdrop hidden" id="setup-modal">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3>Setup &amp; DOM Calibrator</h3>
+        <button class="icon-btn" id="close-modal-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="setup">Extension Setup</button>
+        <button class="modal-tab" data-tab="calibrator">Selector Calibrator</button>
+      </div>
+
+      <div class="modal-body" id="tab-setup">
+        <div class="path-box">
+          <span class="path-label">Extension folder</span>
+          <div class="path-row">
+            <code id="ext-path">/home/yuki/Projects/sakura-bridge/extension</code>
+            <button class="small-btn" id="copy-path-btn">Copy</button>
+          </div>
+        </div>
+
+        <div class="browser-guide">
+          <h4>🦊 Firefox</h4>
+          <ol>
+            <li>Open <code>about:debugging#/runtime/this-firefox</code> in Firefox.</li>
+            <li>Click <strong>Load Temporary Add-on…</strong></li>
+            <li>Select <code>manifest.json</code> inside the <code>extension</code> folder above.</li>
+            <li>Open or refresh your persona chat on <strong>sakura.fm</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="browser-guide">
+          <h4>🌐 Chrome / Brave / Edge</h4>
+          <ol>
+            <li>Open <code>chrome://extensions</code> and enable <strong>Developer mode</strong>.</li>
+            <li>Click <strong>Load unpacked</strong> and choose the <code>extension</code> folder above.</li>
+            <li>Open or refresh your persona chat on <strong>sakura.fm</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="modal-body hidden" id="tab-calibrator">
+        <p class="calibrator-intro">
+          Sakura Bridge auto-detects chat messages and the input box automatically. If <code>sakura.fm</code> updates its layout, click <strong>Pick on Page</strong> and click the element on your Sakura tab—or paste a CSS selector below.
+        </p>
+
+        <div class="calibrator-field">
+          <label for="sel-messageItem">Message Bubble Selector</label>
+          <div class="field-row">
+            <input id="sel-messageItem" type="text" placeholder="Auto-detect (e.g. [data-message-id])" />
+            <button class="small-btn pick-btn" data-pick="messageItem">Pick on Page</button>
+          </div>
+        </div>
+
+        <div class="calibrator-field">
+          <label for="sel-personaText">Message Text Selector (optional)</label>
+          <div class="field-row">
+            <input id="sel-personaText" type="text" placeholder="Auto-detect (e.g. .prose)" />
+            <button class="small-btn pick-btn" data-pick="personaText">Pick on Page</button>
+          </div>
+        </div>
+
+        <div class="calibrator-field">
+          <label for="sel-inputBox">Chat Input Box Selector</label>
+          <div class="field-row">
+            <input id="sel-inputBox" type="text" placeholder="Auto-detect (e.g. textarea)" />
+            <button class="small-btn pick-btn" data-pick="inputBox">Pick on Page</button>
+          </div>
+        </div>
+
+        <div class="calibrator-field">
+          <label for="sel-sendButton">Send Button Selector</label>
+          <div class="field-row">
+            <input id="sel-sendButton" type="text" placeholder="Auto-detect (e.g. button[type=submit])" />
+            <button class="small-btn pick-btn" data-pick="sendButton">Pick on Page</button>
+          </div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button class="secondary-btn" id="reset-selectors-btn">Reset to Auto</button>
+          <button class="primary-btn" id="save-selectors-btn">Save Selectors</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
